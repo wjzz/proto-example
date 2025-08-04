@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package example;
+
+// The User message represents a user with basic fields.
+message User {
+  int32 id = 1;
+  string name = 2;
+  string email = 3;
+}
+
+// The request message to get a user by ID.
+message GetUserRequest {
+  int32 id = 1;
+}
+
+// The response message containing a user.
+message GetUserResponse {
+  User user = 1;
+}
+
+// A simple UserService with one RPC method.
+service UserService {
+  rpc GetUser (GetUserRequest) returns (GetUserResponse);
+}
+
